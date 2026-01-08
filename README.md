@@ -59,6 +59,58 @@ This project demonstrates how to **initialize, increment, and decrement on-chain
 
 ```rust
 use anchor_lang::prelude::*;
+### 2 delcare id -- contract address where contract will deploy
+declare_id!("B2pyk2jCv7wuPUZZnXFEkeHc1uc8vPbSrYYKThiHUBsW");
+
+###3 Import-----> #[program} for handling functions
+#[program]
+pub mod counter {
+    use super::*;//use super used to importing everything *-->star means import everything 
 
 
+    pub fn initialize_counter(ctx: Context<InitializeCounter>) -> Result<()> {
+        ctx.accounts.counter.count = 0;
+        Ok(())
+    }
+    pub fn increment_counter(ctx: Context<IncrementCounter>) -> Result<()> {
+        ctx.accounts.counter.count += 1;
+        Ok(())
+    }
+    pub fn decrement_counter(ctx: Context<DecrementCounter>) -> Result<()> {
+        ctx.accounts.counter.count -= 1;
+        Ok(())
+    }
+}
 
+###v4 initilizing account structure means we creating a structre of data for the contract
+#[account]
+#[derive(InitSpace)]
+pub struct Counter {
+    pub count: i64,
+}
+
+### 5 declaretion of initial data like singer , Account type 
+#[derive(Accounts)]
+pub struct InitializeCounter<'info> {
+    #[account(mut)]
+    pub payer: Signer<'info>,
+
+
+    #[account(init,payer=payer,space = 8 + Counter::INIT_SPACE)]
+    pub counter: Account<'info, Counter>,
+
+    // when you want to create account then you need to specific this
+    pub system_program: Program<'info, System>,
+}
+
+### 5 Action want for particular changes
+#[derive(Accounts)]
+pub struct IncrementCounter<'info> {
+    #[account(mut)]
+    pub counter: Account<'info, Counter>,
+}
+#[derive(Accounts)]
+pub struct DecrementCounter<'info> {
+    #[account(mut)]
+    pub counter: Account<'info, Counter>,
+}
