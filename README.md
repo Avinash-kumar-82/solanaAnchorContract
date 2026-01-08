@@ -26,16 +26,27 @@ This project demonstrates how to **initialize, increment, and decrement on-chain
 
 ---
 
-## 📁 Project Structure
 
-counter/
-├── programs/
-│ └── counter/
-│ └── src/
-│ └── lib.rs # Counter smart contract
-├── tests/
-│ └── counter.ts # Anchor tests
-├── Anchor.toml
-├── Cargo.toml
-├── package.json
-└── README.md
+### 📄 File & Folder Explanation
+
+- **programs/counter/src/lib.rs**  
+  Contains the Solana smart contract logic (initialize, increment, decrement).
+
+- **tests/counter.ts**  
+  Anchor-based TypeScript tests that validate contract behavior.
+
+- **Anchor.toml**  
+  Anchor configuration file defining program IDs, clusters, and scripts.
+
+- **Cargo.toml**  
+  Rust workspace configuration for building Solana programs.
+
+- **package.json**  
+  Manages JavaScript/TypeScript dependencies used for testing.
+
+- **README.md**  
+  Documentation explaining the project, setup, and usage.
+
+---
+
+
