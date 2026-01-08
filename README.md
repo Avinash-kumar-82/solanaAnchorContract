@@ -50,3 +50,15 @@ This project demonstrates how to **initialize, increment, and decrement on-chain
 ---
 
 
+
+---
+
+## 🧠 Smart Contract Explanation (Step by Step)
+
+### 1️⃣ Import Anchor
+
+```rust
+use anchor_lang::prelude::*;
+
+
+
