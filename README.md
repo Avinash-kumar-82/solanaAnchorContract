@@ -86,27 +86,12 @@ pub mod counter {
     }
 }
 ```
-###v4 initilizing account structure means we creating a structre of data for the contract
+### 4 initilizing account structure means we creating a structre of data for the contract
 ```rust
 #[account]
 #[derive(InitSpace)]
 pub struct Counter {
     pub count: i64,
-}
-```
-### 5 declaretion of initial data like singer , Account type 
-```rust
-#[derive(Accounts)]
-pub struct InitializeCounter<'info> {
-    #[account(mut)]
-    pub payer: Signer<'info>,
-
-
-    #[account(init,payer=payer,space = 8 + Counter::INIT_SPACE)]
-    pub counter: Account<'info, Counter>,
-
-    // when you want to create account then you need to specific this
-    pub system_program: Program<'info, System>,
 }
 ```
 ### 5 Action want for particular changes
@@ -122,3 +107,19 @@ pub struct DecrementCounter<'info> {
     pub counter: Account<'info, Counter>,
 }
 ```
+### 6 declaretion of initial data like singer , Account type 
+```rust
+#[derive(Accounts)]
+pub struct InitializeCounter<'info> {
+    #[account(mut)]
+    pub payer: Signer<'info>,
+
+
+    #[account(init,payer=payer,space = 8 + Counter::INIT_SPACE)]
+    pub counter: Account<'info, Counter>,
+
+    // when you want to create account then you need to specific this
+    pub system_program: Program<'info, System>,
+}
+```
+
