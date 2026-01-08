@@ -59,12 +59,13 @@ This project demonstrates how to **initialize, increment, and decrement on-chain
 
 ```rust
 use anchor_lang::prelude::*;
+```
 ### 2 delcare id -- contract address where contract will deploy
 ```
 ```rust
 declare_id!("B2pyk2jCv7wuPUZZnXFEkeHc1uc8vPbSrYYKThiHUBsW");
 ```
-###3 Import-----> #[program} for handling functions
+### 3 Import-----> #[program} for handling functions
 ```rust
 #[program]
 pub mod counter {
