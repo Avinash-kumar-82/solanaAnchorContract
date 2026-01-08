@@ -60,9 +60,10 @@ This project demonstrates how to **initialize, increment, and decrement on-chain
 ```rust
 use anchor_lang::prelude::*;
 ### 2 delcare id -- contract address where contract will deploy
+```
 ```rust
 declare_id!("B2pyk2jCv7wuPUZZnXFEkeHc1uc8vPbSrYYKThiHUBsW");
-
+```
 ###3 Import-----> #[program} for handling functions
 ```rust
 #[program]
@@ -83,7 +84,7 @@ pub mod counter {
         Ok(())
     }
 }
-
+```
 ###v4 initilizing account structure means we creating a structre of data for the contract
 ```rust
 #[account]
@@ -91,7 +92,7 @@ pub mod counter {
 pub struct Counter {
     pub count: i64,
 }
-
+```
 ### 5 declaretion of initial data like singer , Account type 
 ```rust
 #[derive(Accounts)]
@@ -106,7 +107,7 @@ pub struct InitializeCounter<'info> {
     // when you want to create account then you need to specific this
     pub system_program: Program<'info, System>,
 }
-
+```
 ### 5 Action want for particular changes
 ```rust
 #[derive(Accounts)]
@@ -119,3 +120,4 @@ pub struct DecrementCounter<'info> {
     #[account(mut)]
     pub counter: Account<'info, Counter>,
 }
+```
